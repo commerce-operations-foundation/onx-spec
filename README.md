@@ -32,6 +32,7 @@ JSON Schema definitions for:
 - Customer information
 - Product catalog
 - Inventory models
+- Quote requests (RFQ) and quotes
 
 ## Core Capabilities
 
@@ -54,6 +55,13 @@ The server provides 12 essential fulfillment operations:
 - `get-inventory` - Check inventory levels
 - `get-fulfillments` - Track fulfillment status
 - `get-returns` - Query return records and status
+
+**Sourcing Tools** (defined in the spec, not yet in the reference server; see the [Tools Reference](./docs/standard/tools-reference.md#sourcing-workflow))
+
+- `create-quote-request` / `update-quote-request` / `cancel-quote-request` - Request quotes from multiple suppliers (X12 840)
+- `create-quote` / `update-quote` - Submit and revise supplier quotes (X12 843)
+- `award-quote` - Award quoted lines to a supplier, optionally creating a sales order
+- `get-quote-requests` / `get-quote-request-items` / `get-quotes` / `get-quote-items` - Query requests, quotes, and line-level bids
 
 
 ## Contributing

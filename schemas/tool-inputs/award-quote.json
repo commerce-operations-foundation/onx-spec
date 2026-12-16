@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "award-quote",
+  "description": "Input schema for awarding a quote",
+  "type": "object",
+  "properties": {
+    "quoteId": {
+      "description": "id of the quote to award",
+      "type": "string"
+    },
+    "lineItems": {
+      "description": "Specific line items and quantities to award (omit to award every quoted line at its quoted quantity). Lines not listed are marked not awarded.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Unique identifier for this line item within the quote",
+            "type": "string"
+          },
+          "sku": {
+            "description": "Product Variant SKU being quoted. When status is \"substitute\", this is the substitute SKU.",
+            "type": "string",
+            "minLength": 1
+          },
+          "awardedQuantity": {
+            "description": "Quantity to award to this supplier for this line. Must not exceed the quoted quantity",
+            "type": "number",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "sku",
+          "awardedQuantity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "createOrder": {
+      "description": "Whether to create a sales order from the awarded line items. The new order's ID is stored on the quote's orderId",
+      "default": false,
+      "type": "boolean"
+    },
+    "notifySupplier": {
+      "description": "Whether to send award notification to the supplier",
+      "type": "boolean"
+    },
+    "notes": {
+      "description": "Additional award notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "quoteId"
+  ],
+  "additionalProperties": false
+}
