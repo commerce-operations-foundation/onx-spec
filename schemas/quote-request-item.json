@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "QuoteRequestItem",
+  "description": "Quote Request Line Item represents a specific product variant a buyer is requesting pricing for, along with the requested quantity and delivery details. It is associated with a Quote Request and captures what the buyer wants quoted.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique system-generated identifier for this entity (read-only)",
+      "type": "string"
+    },
+    "quoteRequestId": {
+      "description": "Unique identifier of the quote request this line item belongs to",
+      "type": "string"
+    },
+    "externalId": {
+      "description": "ID of the entity in the client's system. Must be unique within the tenant.",
+      "type": "string"
+    },
+    "tenantId": {
+      "description": "Unique identifier for the tenant that owns this entity (read-only)",
+      "type": "string"
+    },
+    "createdAt": {
+      "description": "ISO 8601 timestamp when the entity was created (read-only)",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+    },
+    "updatedAt": {
+      "description": "ISO 8601 timestamp when the entity was last updated (read-only)",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+    },
+    "sku": {
+      "description": "Product Variant SKU",
+      "type": "string",
+      "minLength": 1
+    },
+    "supplierSku": {
+      "description": "Supplier's part or style number for this item, if known",
+      "type": "string"
+    },
+    "name": {
+      "description": "Product name for display",
+      "type": "string"
+    },
+    "description": {
+      "description": "Specifications or details suppliers need to quote this item",
+      "type": "string"
+    },
+    "quantity": {
+      "description": "Quantity requested",
+      "type": "number",
+      "minimum": 1
+    },
+    "unitOfMeasure": {
+      "description": "Unit of measure for the quantity (e.g., \"EA\" for each, \"CS\" for case, \"DZ\" for dozen)",
+      "type": "string"
+    },
+    "targetUnitPrice": {
+      "description": "Buyer's target price per unit, if shared with suppliers",
+      "type": "number",
+      "minimum": 0
+    },
+    "requestedDeliveryDate": {
+      "description": "Requested delivery date for this line. Overrides the quote request's requestedDeliveryDate",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+    },
+    "customFields": {
+      "description": "Custom Fields - allows for arbitrary key-value pairs to be added to an entity. Useful for storing any custom data that is not covered by the other fields.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "sku",
+    "quantity"
+  ],
+  "additionalProperties": false
+}
