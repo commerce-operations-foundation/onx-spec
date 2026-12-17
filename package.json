@@ -1,0 +1,17 @@
+{
+  "name": "onx-spec",
+  "private": true,
+  "description": "The canonical reference for the Order Network eXchange specification, onX",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "cut-release": "node scripts/cut-release.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  }
+}
