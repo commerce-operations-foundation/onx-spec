@@ -61,7 +61,7 @@ ADAPTER_TYPE=built-in ADAPTER_NAME=mock LOG_LEVEL=debug node dist/index.js
 This provides test data and validates your tool calls.
 
 ### What about backward compatibility?
-The standard follows semantic versioning. Minor updates will be backward compatible. Major version changes (rare) will include migration guides and deprecation periods.
+The standard is versioned by release date (`YYYY-MM-DD`), and each release is frozen once published, so you can pin to an exact version. Most releases only add things. Breaking changes are called out in the [changelog](../../CHANGELOG.md) and follow a deprecation period. See [VERSIONING.md](../../VERSIONING.md) for details.
 
 ## Business Questions
 
@@ -131,9 +131,9 @@ You control where your MCP server runs and where data is processed. The standard
 ## Getting Started
 
 ### Where do I begin?
-1. **For Developers**: Start with the [installation guide](../guides/installation.md)
+1. **For Developers**: Start with the reference server's [installation guide](https://github.com/commerce-operations-foundation/mcp-reference-server/blob/develop/docs/guides/installation.md)
 2. **For Businesses**: Review the [ecosystem benefits](../introduction/ecosystem-benefits.md)
-3. **For Technical Teams**: Read the [architecture overview](../standard/overview.md)
+3. **For Technical Teams**: Read the [architecture overview](../draft/standard/overview.md)
 
 ### What resources are available?
 - **Documentation**: This site

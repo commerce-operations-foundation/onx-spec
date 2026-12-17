@@ -264,4 +264,4 @@ The winners will be those who adopt early and help shape the standard's evolutio
 
 ---
 
-*Ready to get started? Continue to [Implementation Guides →](../getting-started/for-ai-platforms.md)*
+*Ready to get started? Continue to [Implementation Guides →](https://github.com/commerce-operations-foundation/mcp-reference-server/blob/develop/docs/getting-started/for-ai-platforms.md)*

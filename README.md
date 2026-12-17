@@ -33,6 +33,17 @@ JSON Schema definitions for:
 - Product catalog
 - Inventory models
 
+## Versions
+
+The spec is versioned by release date (`YYYY-MM-DD`). Each release is a frozen snapshot in dated folders; `draft` is the next, unreleased version.
+
+| Version | Schemas | Docs |
+|---------|---------|------|
+| `draft` (unreleased) | [`schemas/draft/`](./schemas/draft) | [`docs/draft/`](./docs/draft) |
+| `2026-08-06` | [`schemas/2026-08-06/`](./schemas/2026-08-06) | [`docs/2026-08-06/`](./docs/2026-08-06) |
+
+See [VERSIONING.md](./VERSIONING.md) for the versioning and release policy and [CHANGELOG.md](./CHANGELOG.md) for what changed in each release.
+
 ## Core Capabilities
 
 The server provides 12 essential fulfillment operations:

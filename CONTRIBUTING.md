@@ -48,7 +48,20 @@ Use branch prefixes:
 - `refactor/` for code improvements
 
 
-### 2. Submit a Pull Request
+### 2. Make Your Change
+
+- Edit the spec only in the `draft` folders: `schemas/draft/` and `docs/draft/`. Dated folders such as `schemas/2026-08-06/` are released versions and are never changed; CI rejects pull requests that modify them. See [VERSIONING.md](VERSIONING.md).
+- Every schema's `$id` must match its path, e.g. `https://ordernetworkexchange.io/schemas/draft/tool-inputs/get-orders.json`.
+- Relative links in Markdown files must point at files that exist; link to other repositories with full GitHub URLs.
+- If you add or remove a tool, update `docs/draft/standard/tools-reference.md` to match `schemas/draft/tool-inputs/`.
+- Add a line under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md). Prefix breaking changes with **Breaking:** (see [VERSIONING.md](VERSIONING.md#breaking-changes) for what counts).
+- Run the checks locally:
+  ```bash
+  npm ci
+  npm run validate
+  ```
+
+### 3. Submit a Pull Request
 
 - Push your branch to your fork:
   ```bash
@@ -64,17 +77,26 @@ Use branch prefixes:
 - All PRs require at least one reviewer approval
 - Be responsive to feedback — it's a collaboration, not a gatekeeping step
 
+## Releases
+
+Releases are cut from `draft` by the release managers and need two approvals from them. The process is described in [VERSIONING.md](VERSIONING.md#making-a-release).
+
 ## Documentation
 
 - Update relevant markdown files or API references
 - If you add a major feature, include an example or tutorial section
-- Documentation lives in the `/docs` directory
+- Documentation lives in the `/docs` directory; the normative spec documents are in `docs/draft/`
 
 ## Project Structure
 
 ```
-/docs              # Documentation
-/schemas           # JSON Schema definitions
+/docs/draft        # Spec documents for the next release (edit these)
+/docs/YYYY-MM-DD   # Released spec documents (frozen)
+/docs/introduction # Background material (not versioned)
+/docs/resources    # FAQ (not versioned)
+/schemas/draft     # JSON Schemas for the next release (edit these)
+/schemas/YYYY-MM-DD # Released JSON Schemas (frozen)
+/scripts           # Validation and release tooling
 ```
 
 ## Commit Messages

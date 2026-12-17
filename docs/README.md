@@ -12,9 +12,11 @@ The Order Network eXchange (onX) is an open specification built on the Model Con
 - [Ecosystem Benefits](introduction/ecosystem-benefits.md) - Value for every stakeholder
 
 ### Technical Specification
-- [Architecture Overview](standard/overview.md) - System design and components
-- [Tools Reference](standard/tools-reference.md) - Complete API documentation
-- [MCP Server Specification](specification/mcp-server-spec.md) - Protocol implementation details
+These links point to `draft`, the next unreleased version. Released versions live in dated folders (e.g. [`2026-08-06/`](2026-08-06/)); see [VERSIONING.md](../VERSIONING.md).
+
+- [Architecture Overview](draft/standard/overview.md) - System design and components
+- [Tools Reference](draft/standard/tools-reference.md) - Complete API documentation
+- [MCP Server Specification](draft/specification/mcp-server-spec.md) - Protocol implementation details
 
 ## 🎯 Key Features
 
